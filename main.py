@@ -27,6 +27,7 @@ def main() -> None:
         raise ValueError("entry line fails the 1-200 character gate")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     path = os.path.join(out_dir, "entry.txt")
+    os.makedirs(out_dir, exist_ok=True)
     with open(path, "wb") as handle:
         handle.write(LINE.encode("utf-8"))
     os.chmod(path, 0o644)
